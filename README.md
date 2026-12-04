@@ -1,4 +1,4 @@
-# Learnova — BY CODENIXIA
+[# Learnova — BY CODENIXIA
 ### AI-Powered Learning and Admissions Platform
 
 **Tagline:** *Learn Smarter. Grow Faster.*
@@ -78,6 +78,27 @@ flowchart LR
 
 ---
 
+## Student Enquiry & Email Automation Workflow
+
+```mermaid
+flowchart TD
+    A([Student Visits Learnova]) --> B[Explore Courses]
+    B --> C[Submit Enquiry Form]
+    C --> D[FastAPI Validation]
+    D --> E[(MongoDB Atlas)]
+    E --> F[LangGraph Lead Qualification]
+    F --> G[Groq AI Analysis]
+    G --> H[Hot / Warm / Cold Classification]
+    H --> I[Update Lead Status in MongoDB]
+    I --> J[Brevo Email Automation]
+    J --> K[Student Acknowledgement Email]
+    J --> L[Admin Notification Email]
+    K --> M([Workflow Completed])
+    L --> M
+```
+
+---
+
 ## Project Structure
 
 ```text
@@ -110,98 +131,9 @@ AI_Email_Automation/
 ```
 
 ---
-
-## Local Setup & Knowledge Base Indexing
-
-1. **Create and activate a virtual environment**:
-   ```powershell
-   python -m venv venv
-   .\venv\Scripts\Activate.ps1
-   pip install -r requirements.txt
-   ```
-
-2. **Configure environment variables**:
-   Copy `.env.example` to `.env` and fill in your credentials:
-   - `SECRET_KEY`: Long random secret for signing JWTs.
-   - `MONGODB_URI` & `MONGODB_DATABASE`: MongoDB Atlas connection string and database (`learnova`).
-   - `MONGODB_VECTOR_COLLECTION` (`knowledge_chunks`) & `MONGODB_VECTOR_INDEX` (`knowledge_vector_index`).
-   - `GOOGLE_API_KEY`: Google AI Studio API key for `gemini-embedding-001` (`EMBEDDING_DIMENSIONS=3072`).
-   - `GROQ_API_KEY` & `GROQ_MODEL`: Your Groq API key and active model name.
-   - `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, `ADMIN_NOTIFICATION_EMAIL`: Verified Brevo transactional email credentials.
-   - `ADMIN_EMAIL` & `ADMIN_PASSWORD`: Initial administrator login seeded at startup if no admin exists yet.
-
-3. **Index Markdown Knowledge Base (`knowledge_base/*.md`) into MongoDB Atlas**:
-   ```powershell
-   .\venv\Scripts\python.exe -m backend.rag.ingestion
-   ```
-   Use `--force` whenever you want to re-embed and re-index all `.md` files regardless of file hash:
-   ```powershell
-   .\venv\Scripts\python.exe -m backend.rag.ingestion --force
-   ```
-
-4. **Create the MongoDB Atlas Vector Search Index** (`knowledge_vector_index` on `learnova.knowledge_chunks`):
-   ```json
-   {
-     "fields": [
-       {
-         "type": "vector",
-         "path": "embedding",
-         "numDimensions": 3072,
-         "similarity": "cosine"
-       },
-       {
-         "type": "filter",
-         "path": "category"
-       }
-     ]
-   }
-   ```
-
-5. **Run the Learnova server locally**:
-   ```powershell
-   .\venv\Scripts\uvicorn.exe backend.main:app --reload --reload-dir backend `
-     --reload-exclude "**/venv/**/*.py" --reload-exclude "**/.venv/**/*.py" `
-     --reload-exclude "**/__pycache__/**/*.py" --reload-exclude "**/.pytest_cache/**/*.py" `
-     --host 127.0.0.1 --port 8000
-   ```
-   Open [http://127.0.0.1:8000](http://127.0.0.1:8000).
-
----
-
-## Running Tests
-
-```powershell
-.\venv\Scripts\pytest.exe -v
-```
-
----
-
-## Deploying via GitHub & Render
-
-1. **Push to GitHub** (ensure `.env` is ignored by `.gitignore`):
-   ```powershell
-   git init
-   git add .
-   git commit -m "Learnova with Gemini 3072 embeddings and MongoDB Atlas Vector Search"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/<your-repo>.git
-   git push -u origin main
-   ```
-2. **Prepare MongoDB Atlas**:
-   - Allow Render outbound access under Atlas **Network Access**.
-   - Run `python -m backend.rag.ingestion --force` to populate `knowledge_chunks`.
-   - Create `knowledge_vector_index` (3072 dimensions, cosine) on `learnova.knowledge_chunks` and confirm its status is **Active**.
-3. **Create Render Web Service**:
-   - Connect your GitHub repository (`main` branch).
-   - **Build Command:** `pip install -r requirements.txt`
-   - **Start Command:** `uvicorn backend.main:app --host 0.0.0.0 --port $PORT`
-   - **Health Check Path:** `/api/health`
-   - Add all environment variables from `.env.example` (`APP_ENV=production`, `MONGODB_URI`, `GOOGLE_API_KEY`, `EMBEDDING_DIMENSIONS=3072`, `GROQ_API_KEY`, `BREVO_API_KEY`, `SECRET_KEY`, `FRONTEND_ORIGIN`, etc.).
-
----
-
 ## Operational Notes & Known Limitations
 
 - **Markdown-Only Knowledge Source:** RAG indexing only reads `.md` files inside `knowledge_base/` (`courses/`, `faqs/`, `learning_paths/`).
 - **Demo Course Content:** Course listings in `knowledge_base/` and seeded database records are clearly labelled `[DEMO]` until verified Codenixia course fees, live batch schedules, and placement-support policies are provided.
 - **No Unverified Claims:** The AI Assistant does not invent fees, discounts, schedules, or job placement guarantees. Submitting an enquiry does not automatically confirm registration, enrolment, or payment.
+](https://learnova-by-codenixia.onrender.com/)
