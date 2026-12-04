@@ -1,11 +1,20 @@
-[# Learnova — BY CODENIXIA
+# Learnova — BY CODENIXIA
 ### AI-Powered Learning and Admissions Platform
+*Learn Smarter. Grow Faster.*
 
-**Tagline:** *Learn Smarter. Grow Faster.*
+
+
+<p align="center">   <a href="https://learnova-by-codenixia.onrender.com/index.html">     <img src="https://img.shields.io/badge/Live%20Demo-Explore%20Learnova-2563EB?style=for-the-badge&logo=render" alt="Live Demo">   </a>   &nbsp;   <a href="https://drive.google.com/file/d/1kz3E719paUxChv6tCz1uMxiAWfR9oVYD/view?usp=sharing">     <img src="https://img.shields.io/badge/Project%20Video-Watch%20Demo-DC2626?style=for-the-badge&logo=google-drive" alt="Project Video">   </a> </p>
+
+
 
 ![Learnova Architecture](./docs/learnova-architecture.svg)
 
-Learnova helps Codenixia present courses, answer student questions, capture enquiries, classify leads, and automate admissions workflows. It combines a responsive web frontend, FastAPI, retrieval-augmented generation, LangGraph, MongoDB Atlas, Groq, Gemini embeddings, JWT authentication, and Brevo transactional email.
+About
+
+Learnova is an AI-powered learning and admissions platform developed by Codenixia. It helps students explore courses, receive intelligent learning guidance, submit enquiries, and connect with automated admissions workflows.
+
+The platform integrates RAG-based AI assistance, intelligent lead qualification, and automated email notifications.
 
 ---
 
