@@ -1,0 +1,105 @@
+<div id="learnova-chatbot-root">
+  <div
+    id="ln-chat-panel"
+    class="ln-chat-panel"
+    role="dialog"
+    aria-label="Learnova AI Assistant"
+    hidden
+  >
+    <div class="ln-chat-header">
+      <div>
+        <h2 class="ln-chat-header-title">Learnova AI Assistant</h2>
+        <p class="ln-chat-header-subtitle">Your personal learning guide</p>
+      </div>
+      <div class="ln-chat-header-actions">
+        <button
+          type="button"
+          id="ln-chat-minimize"
+          class="ln-chat-icon-btn"
+          aria-label="Minimize Learnova AI Assistant"
+          title="Minimize"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+        <button
+          type="button"
+          id="ln-chat-close"
+          class="ln-chat-icon-btn"
+          aria-label="Close Learnova AI Assistant"
+          title="Close"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="ln-chat-messages" class="ln-chat-messages" aria-live="polite"></div>
+
+    <div id="ln-chat-chips" class="ln-chat-chips" aria-label="Suggested questions">
+      <button type="button" class="ln-chat-chip">Which course should I choose?</button>
+      <button type="button" class="ln-chat-chip">What skills are required for AI/ML?</button>
+      <button type="button" class="ln-chat-chip">Explain the course syllabus.</button>
+      <button type="button" class="ln-chat-chip">How can I start a career in data analytics?</button>
+      <button type="button" class="ln-chat-chip">What are the prerequisites for this course?</button>
+    </div>
+
+    <form id="ln-chat-form" class="ln-chat-form" novalidate>
+      <div class="ln-chat-input-row">
+        <input
+          id="ln-chat-input"
+          class="ln-chat-input"
+          type="text"
+          maxlength="500"
+          placeholder="Ask about courses, skills, or paths..."
+          aria-label="Ask Learnova AI Assistant"
+          required
+        />
+        <button id="ln-chat-send" class="ln-chat-send" type="submit">Send</button>
+      </div>
+      <div class="ln-chat-meta-row">
+        <span>Grounded in Learnova course docs</span>
+        <span id="ln-chat-counter">0 / 500</span>
+      </div>
+    </form>
+  </div>
+
+  <div id="ln-chat-greeting" class="ln-chat-greeting" role="status">
+    <span class="ln-chat-greeting-dot" aria-hidden="true">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+    </span>
+    <div class="ln-chat-greeting-text">
+      Hi! I'm Learnova AI Assistant. How can I help you today?
+    </div>
+    <button
+      type="button"
+      id="ln-chat-greeting-close"
+      class="ln-chat-greeting-close"
+      aria-label="Dismiss greeting"
+    >&times;</button>
+  </div>
+
+  <button
+    type="button"
+    id="ln-chat-launcher"
+    class="ln-chat-launcher"
+    aria-label="Open Learnova AI Assistant"
+    aria-expanded="false"
+    aria-controls="ln-chat-panel"
+    title="Open Learnova AI Assistant"
+  >
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="4" y="8" width="16" height="11" rx="4"></rect>
+      <path d="M12 8V4"></path>
+      <circle cx="12" cy="3" r="1"></circle>
+      <circle cx="9.5" cy="13.5" r="1"></circle>
+      <circle cx="14.5" cy="13.5" r="1"></circle>
+    </svg>
+  </button>
+</div>
